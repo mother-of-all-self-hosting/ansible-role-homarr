@@ -41,6 +41,12 @@
     - homarr_database_type
     - homarr_environment_variables_secret_encryption_key
 
+- name: Fail if Homarr architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ homarr_architecture }}`) which is not currently supported.
+  when: "homarr_architecture not in ['amd64', 'arm64']"
+
 # Homarr validates SECRET_ENCRYPTION_KEY itself, but only after the container has already
 # started, and it does not stop the container over it.
 - name: Fail if Homarr encryption key is not 64 hexadecimal characters
